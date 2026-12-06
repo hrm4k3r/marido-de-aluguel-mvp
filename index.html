@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marido de Aluguel — MVP</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --primary: #0f4c81;
+      --accent: #16a34a;
+      --border: #cbd5e1;
+      --font-scale: 1;
+    }
+    body.high-contrast {
+      --bg: #000000;
+      --card: #000000;
+      --text: #ffffff;
+      --muted: #ffff00;
+      --primary: #ffff00;
+      --accent: #00ff88;
+      --border: #ffffff;
+      --font-scale: 1.22;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: calc(16px * var(--font-scale));
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .controls button {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 2px solid var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    body.high-contrast .controls button {
+      background: #000000;
+      color: #ffff00;
+      border-color: #ffff00;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.85em;
+      font-weight: bold;
+    }
+    body.high-contrast .badge {
+      background: #ffff00;
+      color: #000000;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+    input,
+    select,
+    textarea {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px;
+      border-radius: 6px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1em;
+    }
+    .btn-enviar {
+      margin-top: 14px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    body.high-contrast .btn-enviar {
+      background: #00ff88;
+      color: #000000;
+    }
+    .status-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Marido de Aluguel — MVP</h1>
+        <small>Manutenção residencial rápida e confiável na comunidade</small>
+      </div>
+      <div class="controls">
+        <button type="button" onclick="document.body.classList.toggle('high-contrast')">
+          Alternar Alto Contraste / Fonte Ampliada
+        </button>
+      </div>
+    </header>
+
+    <h2>1. Prestadores Disponíveis</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="badge">Disponível agora</span>
+        <h3>Carlos Mendes</h3>
+        <p><strong>Especialidade:</strong> Elétrica residencial</p>
+        <p><strong>Bairro:</strong> Centro • <strong>Avaliação:</strong> ★ 4.9 (18)</p>
+      </div>
+      <div class="card">
+        <span class="badge">Disponível agora</span>
+        <h3>Ana Paula Silva</h3>
+        <p><strong>Especialidade:</strong> Hidráulica e reparos</p>
+        <p><strong>Bairro:</strong> Jardim América • <strong>Avaliação:</strong> ★ 4.8 (12)</p>
+      </div>
+    </div>
+
+    <h2 style="margin-top: 28px;">2. Solicitação Estruturada &amp; Acompanhamento</h2>
+    <div class="card">
+      <form onsubmit="event.preventDefault(); document.getElementById('res').style.display='block';">
+        <label for="cat">Categoria do serviço</label>
+        <select id="cat">
+          <option>Elétrica residencial</option>
+          <option>Hidráulica</option>
+          <option>Pequenos reparos</option>
+        </select>
+
+        <label for="urg">Urgência</label>
+        <select id="urg">
+          <option>Imediata</option>
+          <option>Esta semana</option>
+          <option>Flexível</option>
+        </select>
+
+        <label for="bairro">Bairro de atendimento</label>
+        <input id="bairro" type="text" value="Centro" />
+
+        <label for="desc">Descrição do problema</label>
+        <textarea id="desc" rows="3">Troca de disjuntor de 32A do chuveiro que está desarmando ao ligar.</textarea>
+
+        <button class="btn-enviar" type="submit">Registrar Solicitação</button>
+      </form>
+
+      <div id="res" class="status-box" style="display: block;">
+        <strong>Solicitação #104</strong> — Status atual: <strong>Aceita</strong> pelo prestador <strong>Carlos Mendes</strong> (Previsão: Hoje, 14h).
+      </div>
+    </div>
+  </div>
+</body>
+</html>
